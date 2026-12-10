@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding Round · Webrex Studio</title>
+<style>
+  /* Brand: change these 3 values (and the wordmark text below) to rebrand. */
+  :root { --brand: #2346d8; --brand-soft: #eef2ff; --ink: #14161f; }
+  :root { --muted: #5b6070; --line: #e4e6ee; --paper: #fbfbfd; --code-bg: #10131c; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); }
+  header.top { background: var(--ink); color: #fff; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .wordmark { font-weight: 800; letter-spacing: .02em; }
+  .wordmark span { color: #8ea2ff; }
+  .bar nav a { color: #b9bfd3; text-decoration: none; font-size: 14px; margin-left: 18px; }
+  .bar nav a:hover { color: #fff; }
+  .hero { padding: 52px 0 40px; }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin: 0 0 12px; }
+  .hero p { color: #c9cee0; font-size: 18px; max-width: 640px; margin: 0; }
+  main.wrap { padding-top: 48px; padding-bottom: 80px; }
+  h2 { font-size: 30px; margin: 0 0 6px; }
+  h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 28px 0 8px; }
+  .kicker { color: var(--brand); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; margin: 20px 0; }
+  .card > :first-child { margin-top: 0; }
+  .note { background: var(--brand-soft); border-left: 4px solid var(--brand); padding: 14px 18px; border-radius: 8px; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 15px; vertical-align: top; }
+  th { background: #f4f5f9; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  .problem { margin-top: 80px; padding-top: 8px; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .pill { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--brand-soft); color: var(--brand); }
+  code { font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: #f1f2f6; padding: 1px 5px; border-radius: 4px; }
+  .io { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .code { position: relative; margin: 8px 0; }
+  .code pre { margin: 0; background: var(--code-bg); color: #e6e9f2; padding: 32px 18px 16px; border-radius: 12px; overflow-x: auto; height: 100%; }
+  .code pre code { background: none; padding: 0; color: inherit; }
+  .code .label { position: absolute; top: 8px; left: 16px; font-size: 11px; color: #7f88a3; text-transform: uppercase; letter-spacing: .08em; }
+  .copy { position: absolute; top: 6px; right: 8px; border: 1px solid #39405a; background: #1c2130; color: #e6e9f2; border-radius: 6px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+  .copy:hover { background: var(--brand); border-color: var(--brand); }
+  ul, ol { padding-left: 22px; }
+  li { margin: 4px 0; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 24px 0 40px; }
+  @media (max-width: 720px) { .io { grid-template-columns: 1fr; } .hero h1 { font-size: 30px; } .bar nav { display: none; } }
+  @media print { header.top { background: none; color: var(--ink); } .hero p { color: var(--muted); } .copy, .bar nav { display: none; } .card, .code, table { break-inside: avoid; } .problem { break-before: page; margin-top: 0; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="wordmark">WEBREX <span>STUDIO</span></div>
+      <nav><a href="#rules">Rules</a><a href="#A">A</a><a href="#B">B</a><a href="#C">C</a><a href="#submit">Submit</a></nav>
+    </div>
+    <div class="hero">
+      <div class="kicker" style="color:#8ea2ff">Developer hiring · Live coding round</div>
+      <h1>Three problems, judged like a contest</h1>
+      <p>Solve A, B and C. Each is worth 100 points and is checked on hidden tests. Your code is then read and discussed in the technical interview, so write it as you would for a team.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="rules">
+    <div class="kicker">Before you start</div>
+    <h2>Rules</h2>
+    <div class="card">
+      <table>
+        <tr><th>Item</th><th>Details</th></tr>
+        <tr><td>Problems</td><td>A (easy), B (medium), C (hard). 100 points each, 300 in total.</td></tr>
+        <tr><td>Time allowed</td><td>2 hours, live on Google Meet. Suggested pace: A by 0:30, B by 1:10, C by 2:00.</td></tr>
+        <tr><td>Where you code</td><td>In your own copy of our coding repository, opened in GitHub Codespaces in your browser (steps below). C++, C, Java, Python and Node.js are already installed. You need only a GitHub account; nothing to install.</td></tr>
+        <tr><td>Order</td><td>Solve A, then B, then C. After each problem, check it with <code>judgeme.py</code> (see "Check your score" below).</td></tr>
+        <tr><td>Languages</td><td>C++, C, Java, Python or JavaScript (Node.js). You may use a different language for each problem.</td></tr>
+        <tr><td>Input / output</td><td>Read from standard input, write to standard output. Print nothing else: no prompts like "Enter N".</td></tr>
+        <tr><td>Time limit</td><td>4 seconds per test file.</td></tr>
+        <tr><td>Judging</td><td>Each problem has subtasks. You get a subtask's points only if <strong>every</strong> test in it passes. The samples are worth 0 points.</td></tr>
+      </table>
+      <ul>
+        <li><strong>C++:</strong> compiled with g++ (C++17); <code>&lt;bits/stdc++.h&gt;</code> works.</li>
+        <li><strong>JavaScript:</strong> run with Node.js; read input with <code>require("fs").readFileSync(0, "utf8")</code>.</li>
+        <li><strong>Running your code on the sample:</strong> save the sample input as a file, e.g. <code>in.txt</code>, then run <code>python3 A.py &lt; in.txt</code>, <code>g++ A.cpp -o a &amp;&amp; ./a &lt; in.txt</code>, <code>java A.java &lt; in.txt</code> or <code>node A.js &lt; in.txt</code>.</li>
+      </ul>
+      <h3>During the round</h3>
+      <ul>
+        <li>Keep your camera on and your <strong>whole screen</strong> shared the whole time.</li>
+        <li>Keep only two browser tabs open: the coding environment and this page. In this page's tab you may also read the official language docs (cppreference, Python docs, MDN, Java docs).</li>
+        <li><strong>No AI tools</strong> (Copilot, ChatGPT and similar; Copilot is switched off in the coding environment and must stay off), no copied code, no help from anyone. Phone out of reach.</li>
+        <li>Breaking a rule gets one warning. The second time, the round ends.</li>
+        <li>The call is recorded.</li>
+        <li>In the interview you will explain your code line by line and change it live, so write code you understand.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <strong>Code quality counts.</strong> Passing tests gets you to the interview. There, an engineer reads your code. Use clear names and small functions, and remove unused template code. Contest-style one-letter variables and long macro headers will cost you points.
+    </div>
+  </section>
+
+  <!-- PROBLEM A -->
+  <section class="problem" id="A">
+    <div class="kicker">Problem A · Easy</div>
+    <h2>Strong Passwords</h2>
+    <div class="meta"><span class="pill">100 points</span><span class="pill">Time limit 4 s</span></div>
+
+    <div class="card">
+      <p>Our sign-up page accepts a password only if it is <strong>strong</strong>. A password is strong when all five rules hold:</p>
+      <ol>
+        <li>It is at least 8 characters long.</li>
+        <li>It contains at least one uppercase letter (<code>A</code>–<code>Z</code>).</li>
+        <li>It contains at least one lowercase letter (<code>a</code>–<code>z</code>).</li>
+        <li>It contains at least one digit (<code>0</code>–<code>9</code>).</li>
+        <li>It contains at least one special character from this set only: <code>!@#$%^&amp;*</code></li>
+      </ol>
+      <p>Given T passwords, decide for each one whether it is strong.</p>
+
+      <h3>Input</h3>
+      <p>The first line contains an integer T, the number of passwords. Each of the next T lines contains one password S.</p>
+      <h3>Output</h3>
+      <p>For each password, print <code>YES</code> if it is strong, otherwise <code>NO</code>, each on its own line.</p>
+      <h3>Constraints</h3>
+      <ul>
+        <li>1 ≤ T ≤ 10<sup>5</sup></li>
+        <li>1 ≤ |S| ≤ 100, and the total length of all passwords is at most 10<sup>6</sup></li>
+        <li>S contains only printable ASCII characters with codes 33 to 126 (no spaces)</li>
+      </ul>
+      <h3>Scoring</h3>
+      <table>
+        <tr><th>Subtask</th><th>Points</th><th>Extra constraints</th></tr>
+        <tr><td>1</td><td>30</td><td>T ≤ 10</td></tr>
+        <tr><td>2</td><td>30</td><td>T ≤ 500</td></tr>
+        <tr><td>3</td><td>40</td><td>None</td></tr>
+      </table>
+
+      <h3>Sample</h3>
+      <div class="io">
+        <div class="code"><span class="label">Input</span><pre><code>5
+Password123!
+password
+PASSWORD123!
+Pass12!
+Abcdef1_</code></pre></div>
+        <div class="code"><span class="label">Output</span><pre><code>YES
+NO
+NO
+NO
+NO</code></pre></div>
+      </div>
+      <h3>Explanation</h3>
+      <ul>
+        <li><code>Password123!</code> passes all five rules.</li>
+        <li><code>password</code> has no uppercase letter, digit or special character.</li>
+        <li><code>PASSWORD123!</code> has no lowercase letter.</li>
+        <li><code>Pass12!</code> is only 7 characters long.</li>
+        <li><code>Abcdef1_</code>: <code>_</code> is not in the special set.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROBLEM B -->
+  <section class="problem" id="B">
+    <div class="kicker">Problem B · Medium</div>
+    <h2>Grade Report</h2>
+    <div class="meta"><span class="pill">100 points</span><span class="pill">Time limit 4 s</span></div>
+
+    <div class="card">
+      <p>You're building a grade report for a class of N students. Each student has a name and a list of test scores. Some students have not taken any test yet.</p>
+      <p>For a student with at least one score, the <strong>average</strong> is the sum of their scores divided by the number of scores. Their <strong>grade</strong> and <strong>status</strong> come from the exact (unrounded) average:</p>
+      <table>
+        <tr><th>Average</th><th>Grade</th><th>Status</th></tr>
+        <tr><td>90 or more</td><td>A</td><td>Pass</td></tr>
+        <tr><td>80 to under 90</td><td>B</td><td>Pass</td></tr>
+        <tr><td>70 to under 80</td><td>C</td><td>Pass</td></tr>
+        <tr><td>60 to under 70</td><td>D</td><td>Pass</td></tr>
+        <tr><td>Under 60</td><td>F</td><td>Fail</td></tr>
+      </table>
+      <p>A student with no scores is <strong>Incomplete</strong>. Incomplete students are left out of every class statistic.</p>
+
+      <h3>Input</h3>
+      <p>The first line contains N. Each of the next N lines describes one student: a name, then an integer k (the number of scores), then k integer scores, all separated by single spaces.</p>
+      <h3>Output</h3>
+      <p>Print N lines, one per student, <strong>in input order</strong>:</p>
+      <ul>
+        <li>With at least one score: <code>name average grade status</code>, the average with exactly 2 digits after the decimal point.</li>
+        <li>With no scores: <code>name NA NA Incomplete</code></li>
+      </ul>
+      <p>Then print one final line: <code>class_average top_student pass_rate</code></p>
+      <ul>
+        <li><code>class_average</code>: the mean of the graded students' exact averages, with 2 digits after the decimal point.</li>
+        <li><code>top_student</code>: the graded student with the highest average. If several are tied, print the one that appears first in the input.</li>
+        <li><code>pass_rate</code>: 100 × (graded students who pass) ÷ (graded students), with 2 digits after the decimal point.</li>
+        <li>If no student has any score, print <code>NA NA 0.00</code></li>
+      </ul>
+      <p>Any printed number is accepted if it is within 0.01 of the exact value.</p>
+      <h3>Constraints</h3>
+      <ul>
+        <li>1 ≤ N ≤ 10<sup>5</sup></li>
+        <li>Names are 1 to 10 English letters (case-sensitive) and all different</li>
+        <li>0 ≤ k ≤ 100, and the total number of scores is at most 10<sup>6</sup></li>
+        <li>0 ≤ score ≤ 100</li>
+      </ul>
+      <h3>Scoring</h3>
+      <table>
+        <tr><th>Subtask</th><th>Points</th><th>Extra constraints</th></tr>
+        <tr><td>1</td><td>25</td><td>N ≤ 10, every student has k ≥ 1</td></tr>
+        <tr><td>2</td><td>25</td><td>N ≤ 1000</td></tr>
+        <tr><td>3</td><td>20</td><td>N ≤ 10, and either N = 1 or every student has k = 0</td></tr>
+        <tr><td>4</td><td>30</td><td>None</td></tr>
+      </table>
+
+      <h3>Sample</h3>
+      <div class="io">
+        <div class="code"><span class="label">Input</span><pre><code>5
+Alice 4 85 90 78 92
+Bob 4 60 65 58 70
+Charlie 4 95 98 100 97
+Diana 4 45 50 55 48
+Eve 0</code></pre></div>
+        <div class="code"><span class="label">Output</span><pre><code>Alice 86.25 B Pass
+Bob 63.25 D Pass
+Charlie 97.50 A Pass
+Diana 49.50 F Fail
+Eve NA NA Incomplete
+74.12 Charlie 75.00</code></pre></div>
+      </div>
+      <h3>Explanation</h3>
+      <ul>
+        <li>Alice: (85 + 90 + 78 + 92) ÷ 4 = 86.25, so grade B and Pass.</li>
+        <li>Eve has no scores, so she is Incomplete and left out of the last line.</li>
+        <li>Class average = (86.25 + 63.25 + 97.5 + 49.5) ÷ 4 = 74.125. Both <code>74.12</code> and <code>74.13</code> are accepted.</li>
+        <li>3 of the 4 graded students pass, so the pass rate is 75.00.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROBLEM C -->
+  <section class="problem" id="C">
+    <div class="kicker">Problem C · Hard</div>
+    <h2>Two Trades</h2>
+    <div class="meta"><span class="pill">100 points</span><span class="pill">Time limit 4 s</span></div>
+
+    <div class="card">
+      <p>You know a stock's price for each of N consecutive days: p<sub>1</sub>, p<sub>2</sub>, …, p<sub>N</sub>.</p>
+      <p>You may make <strong>at most two</strong> trades. A trade is buying one share on some day and selling it on the same or a later day. You can hold at most one share at a time, so you must sell before you buy again. Selling and buying again on the same day is allowed.</p>
+      <p>Find the maximum total profit. If no trade makes money, the answer is 0.</p>
+
+      <h3>Input</h3>
+      <p>The first line contains T, the number of test cases. Each test case has two lines: the first contains N, the second contains N integers p<sub>1</sub> … p<sub>N</sub>.</p>
+      <h3>Output</h3>
+      <p>For each test case, print the maximum profit on its own line.</p>
+      <h3>Constraints</h3>
+      <ul>
+        <li>1 ≤ T ≤ 10<sup>4</sup></li>
+        <li>1 ≤ N ≤ 2 × 10<sup>5</sup>, and the sum of N over all test cases is at most 2 × 10<sup>5</sup></li>
+        <li>0 ≤ p<sub>i</sub> ≤ 2 × 10<sup>9</sup></li>
+      </ul>
+      <h3>Scoring</h3>
+      <table>
+        <tr><th>Subtask</th><th>Points</th><th>Extra constraints</th></tr>
+        <tr><td>1</td><td>20</td><td>N ≤ 50, p<sub>i</sub> ≤ 1000</td></tr>
+        <tr><td>2</td><td>30</td><td>Sum of N ≤ 2000, p<sub>i</sub> ≤ 10<sup>6</sup></td></tr>
+        <tr><td>3</td><td>50</td><td>None</td></tr>
+      </table>
+
+      <h3>Sample</h3>
+      <div class="io">
+        <div class="code"><span class="label">Input</span><pre><code>3
+8
+3 3 5 0 0 3 1 4
+5
+1 2 3 4 5
+5
+7 6 4 3 1</code></pre></div>
+        <div class="code"><span class="label">Output</span><pre><code>6
+4
+0</code></pre></div>
+      </div>
+      <h3>Explanation</h3>
+      <ul>
+        <li>Test 1: buy at 0, sell at 3, then buy at 1, sell at 4. Profit (3 − 0) + (4 − 1) = 6.</li>
+        <li>Test 2: one trade, buy at 1 and sell at 5, gives 4. No pair of trades does better.</li>
+        <li>Test 3: prices only fall, so the best is not to trade.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SUBMIT -->
+  <section class="problem" id="submit">
+    <div class="kicker">Step by step</div>
+    <h2>Code, check your score, and submit</h2>
+    <div class="card">
+      <p><strong>You'll need:</strong> a GitHub account you're logged in to, and Chrome, Edge or Firefox. Nothing to install.</p>
+
+      <h3>1. Make your copy and open it (at the start)</h3>
+      <ol>
+        <li>Open <a href="https://github.com/ayushtiwari-03/webrex-coding-round">github.com/ayushtiwari-03/webrex-coding-round</a> (HR also sends the link).</li>
+        <li>Click <strong>Use this template → Create a new repository</strong>. Keep the name <code>webrex-coding-round</code>, choose <strong>Public</strong>, and click <strong>Create repository</strong>.</li>
+        <li>In your new repository, click <strong>Code → Codespaces → Create codespace on main</strong>. An editor (VS Code) opens in your browser with everything ready: <code>judgeme.py</code> and the instructions. It may take 1–2 minutes the first time.</li>
+        <li>Open a terminal: menu <strong>☰ → Terminal → New Terminal</strong>.</li>
+      </ol>
+
+      <h3>2. After each problem: check it</h3>
+      <ol>
+        <li>Write your solution in the same folder as <code>judgeme.py</code>. Any file name works (<code>A.cpp</code>, <code>password.py</code>…): the judge works out which file is which problem.</li>
+        <li>When you finish a problem, run it with the problem's letter: <code>python3 judgeme.py A</code> (then <code>B</code>, then <code>C</code>).</li>
+        <li>It shows your score on the hidden tests for that problem and the questions you'll be asked about it in the interview. You may fix your code and run it again.</li>
+      </ol>
+
+      <h3>3. At the end: final score</h3>
+      <ol>
+        <li>When all three are done (or time is up), run it with <strong>no letter</strong>: <code>python3 judgeme.py</code></li>
+        <li>Wait about a minute. It judges all three, ends with a RESULT box (keep it on screen), and saves the result in <code>RESULT.md</code>.</li>
+      </ol>
+
+      <h3>4. Lock your answers</h3>
+      <ol>
+        <li>Click <strong>Source Control</strong> in the left bar (the branch icon).</li>
+        <li>Type the message <code>Final submission</code> and click <strong>Commit</strong>. If asked to stage all changes, click <strong>Yes</strong>.</li>
+        <li>Click <strong>Sync Changes</strong> (or <strong>Push</strong>). Your code is now in your repository on GitHub.</li>
+        <li>On github.com, open your repository → <strong>Commits</strong> → your latest commit. Copy its link (it contains <code>/commit/</code>) and paste it in the Meet chat.</li>
+      </ol>
+      <p><strong>That link is your final submission.</strong> Don't change anything after posting it: any later change shows up in the history.</p>
+      <p>Not finished in time? Run the judge on what you have and submit. Partial subtasks still earn points.</p>
+    </div>
+
+    <h3>If something goes wrong</h3>
+    <table>
+      <tr><th>What you see</th><th>What to do</th></tr>
+      <tr><td>"You have too many codespaces running"</td><td>Open <code>github.com/codespaces</code>, stop or delete old codespaces, then open the link again.</td></tr>
+      <tr><td><code>STOPPED: no files found</code></td><td>Save your solution files in the same folder as <code>judgeme.py</code> (the top folder).</td></tr>
+      <tr><td><code>No file found for this problem</code></td><td>Save the file (Ctrl+S / Cmd+S). Unsaved files aren't judged.</td></tr>
+      <tr><td><code>CE: the code did not compile</code></td><td>The compiler's message is shown. Fix it and run again, or that problem scores 0.</td></tr>
+      <tr><td><code>its output does NOT match the sample</code></td><td>Your program's output differs from the sample. Often it prints extra text like "Enter N".</td></tr>
+      <tr><td>Sync Changes fails</td><td>Tell HR. Right-click each of your solution files and <code>RESULT.md</code> → <strong>Download</strong>, then on your repository's github.com page click <strong>Add file → Upload files</strong>, drag them in, click <strong>Commit changes</strong>, and post that commit's link.</td></tr>
+    </table>
+    <div class="note">Good luck. We're not looking for the fastest typist. We want to see how you think and how you write code.</div>
+  </section>
+</main>
+
+<footer><div class="wrap">Webrex Studio · Developer hiring · Live coding round v4.0 · December 2026</div></footer>
+
+<script>
+  // Copy button on every sample block.
+  document.querySelectorAll('.code').forEach(function (box) {
+    var btn = document.createElement('button');
+    btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'Copy';
+    btn.addEventListener('click', function () {
+      var text = box.querySelector('code').innerText + '\n';
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done); return; }
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done();
+    });
+    box.appendChild(btn);
+  });
+</script>
+</body>
+</html>
